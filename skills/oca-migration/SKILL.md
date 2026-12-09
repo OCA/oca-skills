@@ -17,7 +17,7 @@ the next one, and the chores that go with it. The changes to the framework
 code of each version are not here: they are the rules of the `oca-guidelines`
 skill, in its `versions/<N>.md` file for each version.
 
-## Protocol
+## Procedure
 
 1. Find the Odoo version the code targets, in this order:
    - the git branch: OCA names it after the version, `20.0` or `20.0-<topic>`
@@ -44,7 +44,7 @@ skill, in its `versions/<N>.md` file for each version.
    the previous version.
 6. Finish with [Check before the PR](references/tasks.md#check-before-the-pr).
 
-| Guideline | Read it when |
+| Section | Read it when |
 | --- | --- |
 | [Before migrating](references/git-process.md#before-migrating) | starting a migration |
 | [The git process](references/git-process.md#the-git-process) | taking the module from the previous branch, committing, pushing |

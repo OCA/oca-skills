@@ -29,7 +29,7 @@ comment.
 If one of them is not loaded, say so and ask for it. Do not review that part
 from memory.
 
-## Process
+## Procedure
 
 1. **Scope.** Work in a local checkout of the revision under review. Pin its
    commit and the base it is compared against, and take the diff from the
@@ -83,7 +83,7 @@ skills say which API belongs to which version.
   has, the tasks that are not to be done (the copyright year and the original
   authors stay as they are), and the file of the target version.
 
-| Guideline | Read it when |
+| Section | Read it when |
 | --- | --- |
 | [Questions of the OCA review](references/merits.md#questions-of-the-oca-review) | every review |
 | [Be strict when](references/merits.md#be-strict-when) | the change has no reason, no documentation or no tests |

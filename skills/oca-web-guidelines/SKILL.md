@@ -21,7 +21,7 @@ Only Owl components are covered. If the code is a legacy widget (it extends
 `Widget` or `AbstractField`, or uses the old `odoo.define` classes instead of
 an Owl component), say so and do not apply these rules to it.
 
-## Protocol
+## Procedure
 
 1. Find the Odoo version the code targets, in this order:
    - the git branch: OCA names it after the version, `20.0` or `20.0-<topic>`
@@ -54,7 +54,7 @@ an Owl component), say so and do not apply these rules to it.
 5. Before you use an API of the constructs table of the version, check that
    the source of the module's Odoo version has it.
 
-| Guideline | Read it when |
+| Section | Read it when |
 | --- | --- |
 | [JavaScript basics](references/generic.md#javascript-basics) | writing or formatting any JS file |
 | [File layout](references/generic.md#file-layout) | creating a file, or deciding where new code lives |

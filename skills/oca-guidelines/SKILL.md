@@ -16,7 +16,7 @@ Rules for code in OCA addons. They are complete on their own and do not
 depend on any Odoo skill. Rules that only matter for Odoo 12.0 or older are
 not included.
 
-## Protocol
+## Procedure
 
 1. Find the Odoo version the code targets, in this order:
    - the git branch: OCA names it after the version, `20.0` or `20.0-<topic>`
@@ -34,7 +34,7 @@ not included.
    [Check the version before using an API](references/python.md#check-the-version-before-using-an-api)
    as unverified.
 
-| Guideline | Read it when |
+| Section | Read it when |
 | --- | --- |
 | [Module names](references/modules.md#module-names) | naming or renaming a module |
 | [Which module the code goes in](references/modules.md#which-module-the-code-goes-in) | starting a feature: extend a module, add one, or add a bridge |

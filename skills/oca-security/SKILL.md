@@ -19,7 +19,7 @@ silent widening (a bare `sudo()`, a loosened access row) is a finding.
 
 These rules are complete on their own. They do not depend on any Odoo skill.
 
-## Protocol
+## Procedure
 
 1. Find the Odoo version the code targets, in this order:
    - the git branch: OCA names it after the version, `20.0` or `20.0-<topic>`
