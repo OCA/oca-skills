@@ -66,7 +66,7 @@ The first line is `[TAG] module: summary`.
   feature commit. The bot bumps it at merge. Only a migration sets it (see
   `oca-guidelines`, "Version numbers and migrations").
 
-## Pull requests
+## PRs
 
 - **Title:** `[<version>][<TAG>] <module>: <summary>`. A migration is
   `[20.0][MIG] <module>: Migration to 20.0`, so it can be found and nobody

@@ -21,7 +21,7 @@ skill, in its `versions/<N>.md` file for each version.
 
 1. Find the Odoo version the code targets, in this order:
    - the git branch: OCA names it after the version, `20.0` or `20.0-<topic>`
-     (for a pull request, its base branch);
+     (for a PR, its base branch);
    - else `version` in the module's `__manifest__.py` (`20.0.1.0.0` is 20.0);
    - else, if you have an Odoo checkout, `version_info` in `odoo/release.py`
      (that is the version of the checkout, which may not be the module's).
@@ -39,10 +39,10 @@ skill, in its `versions/<N>.md` file for each version.
 5. If the module is more than one version behind, repeat step 4 for every
    version in between, in order: for a module of 16.0 that goes to 19.0, the
    versions 17.0, 18.0 and 19.0. OCA asks for the tasks of all of them. Ask
-   the user whether to migrate version by version (one pull request each) or
+   the user whether to migrate version by version (one PR each) or
    in one jump: the guides only describe taking the module from the branch of
    the previous version.
-6. Finish with [Check before the pull request](references/tasks.md#check-before-the-pull-request).
+6. Finish with [Check before the PR](references/tasks.md#check-before-the-pr).
 
 | Guideline | Read it when |
 | --- | --- |
@@ -50,7 +50,7 @@ skill, in its `versions/<N>.md` file for each version.
 | [The git process](references/git-process.md#the-git-process) | taking the module from the previous branch, committing, pushing |
 | [If the module is renamed](references/git-process.md#if-the-module-is-renamed) | the module changes its name in the migration |
 | [A patch that does not apply](references/git-process.md#a-patch-that-does-not-apply) | `git am` stops with `patch does not apply` |
-| [Open the pull request](references/git-process.md#open-the-pull-request) | the branch is pushed |
+| [Open the PR](references/git-process.md#open-the-pr) | the branch is pushed |
 | [Tasks to do in every migration](references/tasks.md#tasks-to-do-in-every-migration) | adapting the module |
 | [Tasks not to do](references/tasks.md#tasks-not-to-do) | before touching copyright lines or authors |
-| [Check before the pull request](references/tasks.md#check-before-the-pull-request) | the module is adapted |
+| [Check before the PR](references/tasks.md#check-before-the-pr) | the module is adapted |

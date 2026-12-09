@@ -3,7 +3,7 @@
 - A bug fix comes with a test that fails without the fix. It proves the
   fix works in every case and that the bug does not return.
 - A new module, or an addition, should ideally test all the functions it
-  defines. The coverage report comments on the pull request: if coverage
+  defines. The coverage report comments on the PR: if coverage
   went down, a test is probably missing.
 - Use `TransactionCase` (`HttpCase` for the web). Assert behavior, not
   implementation.

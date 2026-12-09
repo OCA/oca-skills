@@ -30,7 +30,7 @@
   year to the current one.
 - **Change the original authors.**
 
-# Check before the pull request
+# Check before the PR
 
 - Run `pre-commit run -a` again once the module is adapted, and fix what it
   reports, the pylint errors you ignored at the formatting step included.

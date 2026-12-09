@@ -153,7 +153,7 @@ A module uses these directories and files:
 
 # Translations and readme
 
-- OCA translates in Weblate. A pull request never modifies `.po` files:
+- OCA translates in Weblate. A PR never modifies `.po` files:
   that would conflict with what Weblate pushes. A PR that adds a new module
   may bring its own `.po` files.
 - The `README.rst` is built from the files in `readme/` (`DESCRIPTION.rst`,

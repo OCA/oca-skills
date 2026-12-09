@@ -20,7 +20,7 @@ not included.
 
 1. Find the Odoo version the code targets, in this order:
    - the git branch: OCA names it after the version, `20.0` or `20.0-<topic>`
-     (for a pull request, its base branch);
+     (for a PR, its base branch);
    - else `version` in the module's `__manifest__.py` (`20.0.1.0.0` is 20.0);
    - else, if you have an Odoo checkout, `version_info` in `odoo/release.py`
      (that is the version of the checkout, which may not be the module's).
