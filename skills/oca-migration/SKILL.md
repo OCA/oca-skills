@@ -27,12 +27,12 @@ skill, in its `versions/<N>.md` file for each version.
      (that is the version of the checkout, which may not be the module's).
    If they disagree, trust the branch (in a migration the manifest keeps the
    old version until it is bumped), and say which source you used.
-2. The target is covered when it is over 16.0. For
-   another target, say so and apply only the common files.
+2. The target is covered when it is 16.0 or later. For another target, say
+   so and apply only the common files.
 3. Read [guidelines/procedure.md](guidelines/procedure.md) for the git
    process, and [guidelines/tasks.md](guidelines/tasks.md) for the tasks that
    every migration has.
-4. For the target version read its file here: `versions/<target>.md`. 
+4. For the target version read its file here: `versions/<target>.md`.
    Then read `versions/<target>.md` of the
    `oca-guidelines` skill and apply every change in it to the module. If that
    skill is not loaded, say so and ask for it: do not guess the changes.
