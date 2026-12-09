@@ -29,15 +29,15 @@ These rules are complete on their own. They do not depend on any Odoo skill.
      (that is the version of the checkout, which may not be the module's).
    If they disagree, trust the branch (in a migration the manifest keeps the
    old version until it is bumped), and say which source you used.
-2. Read [guidelines/generic.md](guidelines/generic.md): the rules that hold
+2. Read [references/generic.md](references/generic.md): the rules that hold
    in every version.
 3. Read the file of the version. It has the access model of that version and
    a table of constructs, with what to check before recommending each one.
 
    | Module version | Read |
    | --- | --- |
-   | 16.0, 17.0, 18.0, 19.0 | [guidelines/16-to-19.md](guidelines/16-to-19.md) |
-   | 20.0 and later | [guidelines/20-and-later.md](guidelines/20-and-later.md) |
+   | 16.0, 17.0, 18.0, 19.0 | [references/16-to-19.md](references/16-to-19.md) |
+   | 20.0 and later | [references/20-and-later.md](references/20-and-later.md) |
    | 15.0 or older, or unknown | none: say the version is not covered and apply only `generic.md` |
 
 4. Sweep the addon for every pattern in the table, and judge each hit
@@ -47,35 +47,35 @@ These rules are complete on their own. They do not depend on any Odoo skill.
    smallest fix. A fix must use only what the version has.
 
 6. For a finding that an outsider could exploit, read
-   [guidelines/reporting.md](guidelines/reporting.md) before writing a public
+   [references/reporting.md](references/reporting.md) before writing a public
    PR, issue or comment about it.
 
 The audit is complete when every pattern has been swept and every hit judged.
 
 | Sweep for | Judge against |
 | --- | --- |
-| `security/` files: `ir.model.access.csv`, record rules, groups | [Access control principles](guidelines/generic.md#access-control-principles) and [Access control in 16 to 19](guidelines/16-to-19.md#access-control-in-16-to-19) |
-| `security/ir.access.csv` | [Access control principles](guidelines/generic.md#access-control-principles) and [Access control in 20 and later](guidelines/20-and-later.md#access-control-in-20-and-later) |
-| `base.default_user`, or `groups_id` / `implied_ids` in a data file that is not `noupdate` | [Access control principles](guidelines/generic.md#access-control-principles) (groups on the default user template) |
-| a check on `vals` in `def create(` before `super().create(` | [Create overrides that check vals](guidelines/generic.md#create-overrides-that-check-vals) |
-| `sudo(`, `with_user(`, `with_company(` | [Do not over-sudo](guidelines/generic.md#do-not-over-sudo) |
-| `cr.execute`, `SQL(`, `.format`, `%` or an f-string near SQL | [Use the ORM and parameterize SQL](guidelines/generic.md#use-the-orm-and-parameterize-sql) |
-| `cr.commit(`, `cr.rollback(` | [Never commit the transaction](guidelines/generic.md#never-commit-the-transaction) |
-| `except` with `pass`, or a broad `except Exception` | [Do not swallow errors](guidelines/generic.md#do-not-swallow-errors) |
-| a domain built from a request, an RPC call or a stored value | [Domain injection](guidelines/generic.md#domain-injection) |
-| public (no `_`) model methods | [Default to private methods](guidelines/generic.md#default-to-private-methods) |
-| `@http.route(`, `@route(` | [Routes, auth, POST and CSRF](guidelines/generic.md#routes-auth-post-and-csrf) |
-| `innerHTML`, `insertAdjacentHTML`, `markup(`, `Markup(`, `t-raw` | [Prevent XSS](guidelines/generic.md#prevent-xss) |
-| password, token or secret fields | [Field-level access](guidelines/generic.md#field-level-access) |
-| `related=` that crosses models | [Field-level access](guidelines/generic.md#field-level-access) |
-| `open(` | [Open files with file_open](guidelines/generic.md#open-files-with-file_open) |
-| `eval(`, `exec(`, `safe_eval` | [Never eval](guidelines/generic.md#never-eval) |
-| `pickle` | [Never pickle](guidelines/generic.md#never-pickle) |
-| `getattr(`, `setattr(` on records | [getattr and setattr](guidelines/generic.md#getattr-and-setattr) |
-| `==` comparing a secret or a token | [Timing attacks](guidelines/generic.md#timing-attacks) |
-| `def f(..., x=[])`, `x={}` | [Mutable default arguments](guidelines/generic.md#mutable-default-arguments) |
-| methods that return rich objects | [Do not return complex objects](guidelines/generic.md#do-not-return-complex-objects) |
-| tests of a feature that grants or refuses access | [Test the access as the user who has it](guidelines/generic.md#test-the-access-as-the-user-who-has-it) |
+| `security/` files: `ir.model.access.csv`, record rules, groups | [Access control principles](references/generic.md#access-control-principles) and [Access control in 16 to 19](references/16-to-19.md#access-control-in-16-to-19) |
+| `security/ir.access.csv` | [Access control principles](references/generic.md#access-control-principles) and [Access control in 20 and later](references/20-and-later.md#access-control-in-20-and-later) |
+| `base.default_user`, or `groups_id` / `implied_ids` in a data file that is not `noupdate` | [Access control principles](references/generic.md#access-control-principles) (groups on the default user template) |
+| a check on `vals` in `def create(` before `super().create(` | [Create overrides that check vals](references/generic.md#create-overrides-that-check-vals) |
+| `sudo(`, `with_user(`, `with_company(` | [Do not over-sudo](references/generic.md#do-not-over-sudo) |
+| `cr.execute`, `SQL(`, `.format`, `%` or an f-string near SQL | [Use the ORM and parameterize SQL](references/generic.md#use-the-orm-and-parameterize-sql) |
+| `cr.commit(`, `cr.rollback(` | [Never commit the transaction](references/generic.md#never-commit-the-transaction) |
+| `except` with `pass`, or a broad `except Exception` | [Do not swallow errors](references/generic.md#do-not-swallow-errors) |
+| a domain built from a request, an RPC call or a stored value | [Domain injection](references/generic.md#domain-injection) |
+| public (no `_`) model methods | [Default to private methods](references/generic.md#default-to-private-methods) |
+| `@http.route(`, `@route(` | [Routes, auth, POST and CSRF](references/generic.md#routes-auth-post-and-csrf) |
+| `innerHTML`, `insertAdjacentHTML`, `markup(`, `Markup(`, `t-raw` | [Prevent XSS](references/generic.md#prevent-xss) |
+| password, token or secret fields | [Field-level access](references/generic.md#field-level-access) |
+| `related=` that crosses models | [Field-level access](references/generic.md#field-level-access) |
+| `open(` | [Open files with file_open](references/generic.md#open-files-with-file_open) |
+| `eval(`, `exec(`, `safe_eval` | [Never eval](references/generic.md#never-eval) |
+| `pickle` | [Never pickle](references/generic.md#never-pickle) |
+| `getattr(`, `setattr(` on records | [getattr and setattr](references/generic.md#getattr-and-setattr) |
+| `==` comparing a secret or a token | [Timing attacks](references/generic.md#timing-attacks) |
+| `def f(..., x=[])`, `x={}` | [Mutable default arguments](references/generic.md#mutable-default-arguments) |
+| methods that return rich objects | [Do not return complex objects](references/generic.md#do-not-return-complex-objects) |
+| tests of a feature that grants or refuses access | [Test the access as the user who has it](references/generic.md#test-the-access-as-the-user-who-has-it) |
 
 ## If an Odoo skill is also loaded
 

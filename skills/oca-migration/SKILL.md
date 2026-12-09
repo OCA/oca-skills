@@ -29,8 +29,8 @@ skill, in its `versions/<N>.md` file for each version.
    old version until it is bumped), and say which source you used.
 2. The target is covered when it is 16.0 or later. For another target, say
    so and apply only the common files.
-3. Read [guidelines/procedure.md](guidelines/procedure.md) for the git
-   process, and [guidelines/tasks.md](guidelines/tasks.md) for the tasks that
+3. Read [references/git-process.md](references/git-process.md) for the git
+   process, and [references/tasks.md](references/tasks.md) for the tasks that
    every migration has.
 4. For the target version read its file here: `versions/<target>.md`.
    Then read `versions/<target>.md` of the
@@ -42,15 +42,15 @@ skill, in its `versions/<N>.md` file for each version.
    the user whether to migrate version by version (one pull request each) or
    in one jump: the guides only describe taking the module from the branch of
    the previous version.
-6. Finish with [Check before the pull request](guidelines/tasks.md#check-before-the-pull-request).
+6. Finish with [Check before the pull request](references/tasks.md#check-before-the-pull-request).
 
 | Guideline | Read it when |
 | --- | --- |
-| [Before migrating](guidelines/procedure.md#before-migrating) | starting a migration |
-| [The git process](guidelines/procedure.md#the-git-process) | taking the module from the previous branch, committing, pushing |
-| [If the module is renamed](guidelines/procedure.md#if-the-module-is-renamed) | the module changes its name in the migration |
-| [A patch that does not apply](guidelines/procedure.md#a-patch-that-does-not-apply) | `git am` stops with `patch does not apply` |
-| [Open the pull request](guidelines/procedure.md#open-the-pull-request) | the branch is pushed |
-| [Tasks to do in every migration](guidelines/tasks.md#tasks-to-do-in-every-migration) | adapting the module |
-| [Tasks not to do](guidelines/tasks.md#tasks-not-to-do) | before touching copyright lines or authors |
-| [Check before the pull request](guidelines/tasks.md#check-before-the-pull-request) | the module is adapted |
+| [Before migrating](references/git-process.md#before-migrating) | starting a migration |
+| [The git process](references/git-process.md#the-git-process) | taking the module from the previous branch, committing, pushing |
+| [If the module is renamed](references/git-process.md#if-the-module-is-renamed) | the module changes its name in the migration |
+| [A patch that does not apply](references/git-process.md#a-patch-that-does-not-apply) | `git am` stops with `patch does not apply` |
+| [Open the pull request](references/git-process.md#open-the-pull-request) | the branch is pushed |
+| [Tasks to do in every migration](references/tasks.md#tasks-to-do-in-every-migration) | adapting the module |
+| [Tasks not to do](references/tasks.md#tasks-not-to-do) | before touching copyright lines or authors |
+| [Check before the pull request](references/tasks.md#check-before-the-pull-request) | the module is adapted |

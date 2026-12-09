@@ -31,43 +31,43 @@ not included.
 3. Read `versions/<version>.md` for that version, for example
    `versions/20.0.md`. If there is no file for it, say that the version is
    not covered, apply only the common rules, and treat every construct of
-   [Check the version before using an API](guidelines/python.md#check-the-version-before-using-an-api)
+   [Check the version before using an API](references/python.md#check-the-version-before-using-an-api)
    as unverified.
 
 | Guideline | Read it when |
 | --- | --- |
-| [Module names](guidelines/modules.md#module-names) | naming or renaming a module |
-| [Which module the code goes in](guidelines/modules.md#which-module-the-code-goes-in) | starting a feature: extend a module, add one, or add a bridge |
-| [Manifest](guidelines/modules.md#manifest) | touching `__manifest__.py` |
-| [Version numbers and migrations](guidelines/modules.md#version-numbers-and-migrations) | changing a data model, a view or a `noupdate` record, or writing a migration script (never to bump `version` in a normal PR) |
-| [Directories and file names](guidelines/modules.md#directories-and-file-names) | creating, moving or naming files in an addon |
-| [Installation hooks](guidelines/modules.md#installation-hooks) | `pre_init_hook`, `post_init_hook`, `uninstall_hook`, `post_load`, monkey patches |
-| [External dependencies](guidelines/modules.md#external-dependencies) | a Python or binary dependency, `requirements.txt`, `oca_dependencies.txt` |
-| [Translations and readme](guidelines/modules.md#translations-and-readme) | `i18n/`, `.po` files, `README.rst`, `readme/` |
-| [Imports](guidelines/python.md#imports) | writing Python |
-| [Naming and model layout](guidelines/python.md#naming-and-model-layout) | naming a class, model, field, method or variable; ordering a model class |
-| [Idioms](guidelines/python.md#idioms) | writing or reviewing the style of Python code |
-| [Translate only static literals](guidelines/python.md#translate-only-static-literals) | a user-facing string in Python |
-| [SQL and the cursor](guidelines/python.md#sql-and-the-cursor) | `cr.execute`, `cr.commit`, savepoints |
-| [Exceptions](guidelines/python.md#exceptions) | `try` and `except` |
-| [Check the version before using an API](guidelines/python.md#check-the-version-before-using-an-api) | using an API that may not exist in the module's version |
-| [Recordsets and context](guidelines/orm.md#recordsets-and-context) | reading records, building domains, passing context |
-| [Computes, onchange and constraints](guidelines/orm.md#computes-onchange-and-constraints) | computes, onchange, constraints, `create` overrides |
-| [End the order on a unique field](guidelines/orm.md#end-the-order-on-a-unique-field) | setting `_order` |
-| [Set a state, never flip it](guidelines/orm.md#set-a-state-never-flip-it) | a method or button that changes a state |
-| [Batch the ORM calls](guidelines/orm.md#batch-the-orm-calls) | `create`, `search` or aggregates inside a loop |
-| [Do not read an x2many that grows without bound](guidelines/orm.md#do-not-read-an-x2many-that-grows-without-bound) | counting or sampling messages, logs, lines that can reach thousands |
-| [Record format](guidelines/xml.md#record-format) | writing any XML record |
-| [XML ids](guidelines/xml.md#xml-ids) | naming a view, action, menu, group, rule or data record |
-| [Inheriting views](guidelines/xml.md#inheriting-views) | extending or replacing an existing view |
-| [Data, demo data and filters](guidelines/xml.md#data-demo-data-and-filters) | `data/`, `demo/`, `ir.filters` |
-| [Security files](guidelines/xml.md#security-files) | touching `security/` |
-| [JavaScript and CSS](guidelines/xml.md#javascript-and-css) | touching `static/` |
-| [What to test](guidelines/tests.md#what-to-test) | fixing a bug, adding a module, touching `tests/` |
-| [Tests that silently do not run](guidelines/tests.md#tests-that-silently-do-not-run) | adding a test file or class |
-| [Avoid flaky tests](guidelines/tests.md#avoid-flaky-tests) | dates, external services, `subTest`, demo data in a test |
-| [Test with the lowest permissions](guidelines/tests.md#test-with-the-lowest-permissions) | a test of access, users or groups |
-| [Example modules](guidelines/tests.md#example-modules) | adding a module that only showcases a feature |
+| [Module names](references/modules.md#module-names) | naming or renaming a module |
+| [Which module the code goes in](references/modules.md#which-module-the-code-goes-in) | starting a feature: extend a module, add one, or add a bridge |
+| [Manifest](references/modules.md#manifest) | touching `__manifest__.py` |
+| [Version numbers and migrations](references/modules.md#version-numbers-and-migrations) | changing a data model, a view or a `noupdate` record, or writing a migration script (never to bump `version` in a normal PR) |
+| [Directories and file names](references/modules.md#directories-and-file-names) | creating, moving or naming files in an addon |
+| [Installation hooks](references/modules.md#installation-hooks) | `pre_init_hook`, `post_init_hook`, `uninstall_hook`, `post_load`, monkey patches |
+| [External dependencies](references/modules.md#external-dependencies) | a Python or binary dependency, `requirements.txt`, `oca_dependencies.txt` |
+| [Translations and readme](references/modules.md#translations-and-readme) | `i18n/`, `.po` files, `README.rst`, `readme/` |
+| [Imports](references/python.md#imports) | writing Python |
+| [Naming and model layout](references/python.md#naming-and-model-layout) | naming a class, model, field, method or variable; ordering a model class |
+| [Idioms](references/python.md#idioms) | writing or reviewing the style of Python code |
+| [Translate only static literals](references/python.md#translate-only-static-literals) | a user-facing string in Python |
+| [SQL and the cursor](references/python.md#sql-and-the-cursor) | `cr.execute`, `cr.commit`, savepoints |
+| [Exceptions](references/python.md#exceptions) | `try` and `except` |
+| [Check the version before using an API](references/python.md#check-the-version-before-using-an-api) | using an API that may not exist in the module's version |
+| [Recordsets and context](references/orm.md#recordsets-and-context) | reading records, building domains, passing context |
+| [Computes, onchange and constraints](references/orm.md#computes-onchange-and-constraints) | computes, onchange, constraints, `create` overrides |
+| [End the order on a unique field](references/orm.md#end-the-order-on-a-unique-field) | setting `_order` |
+| [Set a state, never flip it](references/orm.md#set-a-state-never-flip-it) | a method or button that changes a state |
+| [Batch the ORM calls](references/orm.md#batch-the-orm-calls) | `create`, `search` or aggregates inside a loop |
+| [Do not read an x2many that grows without bound](references/orm.md#do-not-read-an-x2many-that-grows-without-bound) | counting or sampling messages, logs, lines that can reach thousands |
+| [Record format](references/xml.md#record-format) | writing any XML record |
+| [XML ids](references/xml.md#xml-ids) | naming a view, action, menu, group, rule or data record |
+| [Inheriting views](references/xml.md#inheriting-views) | extending or replacing an existing view |
+| [Data, demo data and filters](references/xml.md#data-demo-data-and-filters) | `data/`, `demo/`, `ir.filters` |
+| [Security files](references/xml.md#security-files) | touching `security/` |
+| [JavaScript and CSS](references/xml.md#javascript-and-css) | touching `static/` |
+| [What to test](references/tests.md#what-to-test) | fixing a bug, adding a module, touching `tests/` |
+| [Tests that silently do not run](references/tests.md#tests-that-silently-do-not-run) | adding a test file or class |
+| [Avoid flaky tests](references/tests.md#avoid-flaky-tests) | dates, external services, `subTest`, demo data in a test |
+| [Test with the lowest permissions](references/tests.md#test-with-the-lowest-permissions) | a test of access, users or groups |
+| [Example modules](references/tests.md#example-modules) | adding a module that only showcases a feature |
 
 For a security audit use the `oca-security` skill, and for commits and pull
 requests the `oca-git` skill, when they are loaded.

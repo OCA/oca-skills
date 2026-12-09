@@ -51,13 +51,13 @@ from memory.
    skill, before you write the first finding.
 5. **Rules pass.** Judge the diff against the sections read. A rule marked
    *Recommended* gives a suggestion, never a blocking finding (see
-   [A finding](guidelines/report.md#a-finding)).
+   [A finding](references/report.md#a-finding)).
 6. **Merits pass.** Ask the questions of
-   [Questions of the OCA review](guidelines/merits.md#questions-of-the-oca-review),
+   [Questions of the OCA review](references/merits.md#questions-of-the-oca-review),
    hunt for the input that breaks each hunk, and look for the code the diff
    never shows (see the two sections of that file).
 7. **Report.** Draft the review as
-   [guidelines/report.md](guidelines/report.md) says.
+   [references/report.md](references/report.md) says.
 
 The review is complete when every changed file is mapped, every mapped
 section has been read, every hunk has had both passes, and every finding
@@ -85,16 +85,16 @@ skills say which API belongs to which version.
 
 | Guideline | Read it when |
 | --- | --- |
-| [Questions of the OCA review](guidelines/merits.md#questions-of-the-oca-review) | every review |
-| [Be strict when](guidelines/merits.md#be-strict-when) | the change has no reason, no documentation or no tests |
-| [What the description says](guidelines/merits.md#what-the-description-says) | reading the PR description or the readme of a new module |
-| [Hunt for the input that breaks it](guidelines/merits.md#hunt-for-the-input-that-breaks-it) | the merits pass of every hunk |
-| [Code the diff never shows](guidelines/merits.md#code-the-diff-never-shows) | a method, field, name or key changes |
-| [Tone](guidelines/report.md#tone) | writing the comment |
-| [Review type and verdict](guidelines/report.md#review-type-and-verdict) | choosing how to label the review |
-| [Approvals](guidelines/report.md#approvals) | saying whether the PR can be merged |
-| [A finding](guidelines/report.md#a-finding) | writing each finding |
-| [Close the report](guidelines/report.md#close-the-report) | finishing the comment |
+| [Questions of the OCA review](references/merits.md#questions-of-the-oca-review) | every review |
+| [Be strict when](references/merits.md#be-strict-when) | the change has no reason, no documentation or no tests |
+| [What the description says](references/merits.md#what-the-description-says) | reading the PR description or the readme of a new module |
+| [Hunt for the input that breaks it](references/merits.md#hunt-for-the-input-that-breaks-it) | the merits pass of every hunk |
+| [Code the diff never shows](references/merits.md#code-the-diff-never-shows) | a method, field, name or key changes |
+| [Tone](references/report.md#tone) | writing the comment |
+| [Review type and verdict](references/report.md#review-type-and-verdict) | choosing how to label the review |
+| [Approvals](references/report.md#approvals) | saying whether the PR can be merged |
+| [A finding](references/report.md#a-finding) | writing each finding |
+| [Close the report](references/report.md#close-the-report) | finishing the comment |
 
 ## If an Odoo skill is also loaded
 

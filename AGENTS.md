@@ -13,7 +13,7 @@ says otherwise.
 | --- | --- |
 | `.claude-plugin/plugin.json` | Claude Code plugin manifest. No `version`: an install follows the commits of `master`. |
 | `.claude-plugin/marketplace.json` | Marketplace `oca` with one plugin, the repository root (`"source": "./"`), so `references/` is installed too. |
-| `skills/<skill>/SKILL.md` | One skill per folder. Files only this skill reads go in its subfolders (`guidelines/`, `versions/`). |
+| `skills/<skill>/SKILL.md` | One skill per folder. Files only this skill reads go in its subfolders (`references/`, `versions/`, see below). |
 | `references/` | Text shared by several skills, linked as `../../references/<file>.md`. |
 | `scripts/install.sh` | Copies `skills/` and `references/` to `~/.agents` (or `<project>/.agents`) for the agents without the plugin. |
 | `scripts/check_skills.py`, `tests/` | Format checker and the tests; the GitHub workflow runs both. |
