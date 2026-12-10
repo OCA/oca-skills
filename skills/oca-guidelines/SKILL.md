@@ -18,14 +18,9 @@ not included.
 
 ## Procedure
 
-1. Find the Odoo version the code targets, in this order:
-   - the git branch: OCA names it after the version, `20.0` or `20.0-<topic>`
-     (for a PR, its base branch);
-   - else `version` in the module's `__manifest__.py` (`20.0.1.0.0` is 20.0);
-   - else, if you have an Odoo checkout, `version_info` in `odoo/release.py`
-     (that is the version of the checkout, which may not be the module's).
-   If they disagree, trust the branch (in a migration the manifest keeps the
-   old version until it is bumped), and say which source you used.
+1. Find the Odoo version the code targets, as
+   [references/find-the-version.md](../../references/find-the-version.md)
+   says.
 2. Read the sections of the table that match the files you are touching,
    not whole files. No rule outranks another.
 3. Read `versions/<version>.md` for that version, for example
