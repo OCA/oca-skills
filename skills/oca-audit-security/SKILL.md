@@ -1,5 +1,5 @@
 ---
-name: oca-security
+name: oca-audit-security
 description: >-
   Security audit of an OCA addon for Odoo 16.0 to 20.0: access control
   (ir.model.access, record rules, ir.access, field groups, sudo), SQL and

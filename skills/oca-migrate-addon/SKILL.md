@@ -1,5 +1,5 @@
 ---
-name: oca-migration
+name: oca-migrate-addon
 description: >-
   Migrating an OCA module to another Odoo version, 16.0 to 20.0: the git
   process (format-patch, am, pre-commit, the [MIG] commit, the pull request),

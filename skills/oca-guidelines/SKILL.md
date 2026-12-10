@@ -64,8 +64,8 @@ not included.
 | [Test with the lowest permissions](references/tests.md#test-with-the-lowest-permissions) | a test of access, users or groups |
 | [Example modules](references/tests.md#example-modules) | adding a module that only showcases a feature |
 
-For a security audit use the `oca-security` skill, and for commits and pull
-requests the `oca-git` skill, when they are loaded.
+For a security audit use the `oca-audit-security` skill, and for commits and
+PRs the `oca-git` skill, when they are loaded.
 
 ## Minimal action
 

@@ -55,7 +55,7 @@ every database that wants the capability.
 - **Do not change `version` in a fix or feature PR.** The bot bumps it when
   the PR is merged (`/ocabot merge patch`, `minor` or `major`, which the
   maintainer chooses). Only a migration PR sets the version (see
-  `oca-migration`). The table above says what each part means, not that the
+  `oca-migrate-addon`). The table above says what each part means, not that the
   contributor edits it.
 - A breaking change comes with a migration script, in
   `migrations/<version>/` (`pre-migration.py`, `post-migration.py`), so that

@@ -84,7 +84,7 @@ The first line is `[TAG] module: summary`.
 - **AI disclosure:** when any AI was used, say so in the description (the
   title does not need it), with the same `Assisted-by:` lines as the commits.
 - **A security hole:** do not open a public PR whose test or text shows how
-  to exploit it before reading the reporting rules of `oca-security`.
+  to exploit it before reading the reporting rules of `oca-audit-security`.
 - **Stale:** a PR with no activity for 6 months will be closed automatically.
 
 ## AI assistance and the OCA AI policy
@@ -95,7 +95,7 @@ contribution, and an agent working here follows it:
 - A human reads, understands and takes responsibility for every line, and
   supervises the agent. Unsupervised agentic work is not permitted.
 - Do not post AI-generated review comments or summaries as they are: a
-  person verifies and owns them (see `oca-review`).
+  person verifies and owns them (see `oca-review-pr`).
 - A patch is small: the reference point is under 30 lines in a single file.
   More than 500 lines needs a maintainer's agreement beforehand.
 - Default red lines, any one of which triggers scrutiny and two of which

@@ -1,5 +1,5 @@
 ---
-name: oca-review
+name: oca-review-pr
 description: >-
   Review a pull request, a commit or a module of an OCA repository against the
   OCA rules: dispatch each changed file to the matching OCA skill, judge the
@@ -22,9 +22,9 @@ comment.
 | --- | --- |
 | `oca-guidelines` | every file outside `static/`: manifest, structure, Python, XML, `readme/`, tests, and its file for the version |
 | `oca-web-guidelines` | every file under `static/`: JavaScript, Owl templates, SCSS, JS tests and tours |
-| `oca-security` | `security/`, `sudo()`, raw SQL, `eval`, public or RPC-callable methods, routes, access tests |
+| `oca-audit-security` | `security/`, `sudo()`, raw SQL, `eval`, public or RPC-callable methods, routes, access tests |
 | `oca-git` | commit messages, the title and the branch of the PR, `.po` files and generated files |
-| `oca-migration` | a migration PR: branch `<version>-mig-<module>` or title `[<version>][MIG]` |
+| `oca-migrate-addon` | a migration PR: branch `<version>-mig-<module>` or title `[<version>][MIG]` |
 
 If one of them is not loaded, say so and ask for it. Do not review that part
 from memory.
@@ -79,9 +79,9 @@ skills say which API belongs to which version.
 - The commits that come from the previous branch are not new code. Review the
   commits that adapt it: the formatting one, `[IMP] <module>: pre-commit auto
   fixes`, and `[MIG] <module>: Migration to <version>`.
-- Check the migration against `oca-migration`: the tasks that every migration
-  has, the tasks that are not to be done (the copyright year and the original
-  authors stay as they are), and the file of the target version.
+- Check the migration against `oca-migrate-addon`: the tasks that every
+  migration has, the tasks that are not to be done (the copyright year and
+  the original authors stay as they are), and the file of the target version.
 
 | Section | Read it when |
 | --- | --- |
