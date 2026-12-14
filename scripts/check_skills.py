@@ -10,10 +10,16 @@ For each skills/<name>/:
 - every relative markdown link in the skill points to a file that exists, and
   to a heading that exists when it has an #anchor.
 
+The same link check runs on the shared references/ folder. When the
+.claude-plugin/ folder exists, both manifests must parse, and the marketplace
+must list the plugin by its name with "source": "./", so that the whole
+repository, references/ included, is what gets installed.
+
 Usage: check_skills.py [--root DIR]
 Exit code 0 when everything is fine, 1 otherwise.
 """
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -113,12 +119,50 @@ def check_skill(directory):
     return errors
 
 
+def load_json(path):
+    """(data, None), or (None, error) when the file is missing or invalid."""
+    label = f"{path.parent.name}/{path.name}"
+    try:
+        return json.loads(path.read_text(encoding="utf-8")), None
+    except FileNotFoundError:
+        return None, f"{label} not found"
+    except json.JSONDecodeError as error:
+        return None, f"{label} is not valid JSON: {error}"
+
+
+def check_plugin(root):
+    folder = root / ".claude-plugin"
+    if not folder.is_dir():
+        return []
+    plugin, error = load_json(folder / "plugin.json")
+    if error:
+        return [error]
+    marketplace, error = load_json(folder / "marketplace.json")
+    if error:
+        return [error]
+    name = plugin.get("name")
+    if not name:
+        return [".claude-plugin/plugin.json has no name"]
+    entries = [entry for entry in marketplace.get("plugins", [])
+               if entry.get("name") == name]
+    if not entries:
+        return [f".claude-plugin/marketplace.json does not list {name}"]
+    if entries[0].get("source") != "./":
+        return [f".claude-plugin/marketplace.json: the source of {name} "
+                'must be "./", to ship the whole repository']
+    return []
+
+
 def check(root):
     skills = root / "skills"
     directories = sorted(p for p in skills.iterdir() if p.is_dir())
     errors = []
     for directory in directories:
         errors += check_skill(directory)
+    references = root / "references"
+    if references.is_dir():
+        errors += check_links(references)
+    errors += check_plugin(root)
     return errors, len(directories)
 
 
