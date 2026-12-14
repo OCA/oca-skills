@@ -1,3 +1,4 @@
+import json
 import sys
 import tempfile
 import unittest
@@ -116,6 +117,70 @@ class LinkTests(unittest.TestCase):
     def test_external_links_are_not_checked(self):
         self.add("oca-x", {"SKILL.md": skill(extra="[x](https://example.com/a#b)\n")})
         self.assertEqual(self.errors(), [])
+
+
+class SharedReferencesTests(unittest.TestCase):
+    setUp = CheckSkillsTests.setUp
+    add = CheckSkillsTests.add
+    errors = CheckSkillsTests.errors
+
+    def reference(self, relative, text):
+        path = self.root / "references" / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+    def test_skill_links_a_shared_reference(self):
+        self.reference("a.md", "# Title\n\n# Second part\n")
+        link = "../../references/a.md#second-part"
+        self.add("oca-x", {"SKILL.md": skill(extra=f"See [x]({link}).\n")})
+        self.assertEqual(self.errors(), [])
+
+    def test_missing_shared_reference(self):
+        link = "../../references/nope.md"
+        self.add("oca-x", {"SKILL.md": skill(extra=f"See [x]({link}).\n")})
+        self.assertIn("does not exist", self.errors()[0])
+
+    def test_links_inside_references_are_checked(self):
+        self.reference("a.md", "See [b](b.md).\n")
+        self.add("oca-x", {"SKILL.md": skill()})
+        errors = self.errors()
+        self.assertEqual(len(errors), 1)
+        self.assertIn("references/a.md: link to b.md", errors[0])
+
+
+class PluginTests(unittest.TestCase):
+    setUp = CheckSkillsTests.setUp
+    errors = CheckSkillsTests.errors
+
+    def manifests(self, plugin, marketplace):
+        folder = self.root / ".claude-plugin"
+        folder.mkdir()
+        for name, data in (("plugin", plugin), ("marketplace", marketplace)):
+            text = data if isinstance(data, str) else json.dumps(data)
+            (folder / f"{name}.json").write_text(text, encoding="utf-8")
+
+    def entry(self, name="oca-skills", source="./"):
+        return {"name": "oca", "owner": {"name": "OCA"},
+                "plugins": [{"name": name, "source": source}]}
+
+    def test_no_plugin_folder(self):
+        self.assertEqual(self.errors(), [])
+
+    def test_valid_manifests(self):
+        self.manifests({"name": "oca-skills"}, self.entry())
+        self.assertEqual(self.errors(), [])
+
+    def test_invalid_json(self):
+        self.manifests("{", self.entry())
+        self.assertIn("plugin.json is not valid JSON", self.errors()[0])
+
+    def test_marketplace_must_list_the_plugin(self):
+        self.manifests({"name": "oca-skills"}, self.entry(name="other"))
+        self.assertIn("does not list oca-skills", self.errors()[0])
+
+    def test_source_must_be_the_repository_root(self):
+        self.manifests({"name": "oca-skills"}, self.entry(source="./skills"))
+        self.assertIn('must be "./"', self.errors()[0])
 
 
 class RealRepositoryTests(unittest.TestCase):
