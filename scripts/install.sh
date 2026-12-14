@@ -1,21 +1,33 @@
 #!/usr/bin/env bash
-# Install the OCA skills for Claude Code.
-#   scripts/install.sh                  -> ~/.claude/skills (all your projects)
-#   scripts/install.sh --project DIR    -> DIR/.claude/skills (one project)
+# Install the OCA skills for the agents that read ~/.agents/skills (Codex,
+# OpenCode, GitHub Copilot, Cursor, Gemini CLI...). Claude Code uses the
+# plugin instead: see the README.
+#   scripts/install.sh                  -> ~/.agents (all your projects)
+#   scripts/install.sh --project DIR    -> DIR/.agents (one project)
+# It copies skills/<name> to <base>/skills/<name> and references/ to
+# <base>/references/, so the links ../../references/<file>.md still resolve.
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-target="$HOME/.claude/skills"
+base="$HOME/.agents"
 if [[ "${1:-}" == "--project" ]]; then
   [[ -n "${2:-}" ]] || { echo "usage: $0 [--project DIR]" >&2; exit 2; }
-  target="$2/.claude/skills"
+  base="$2/.agents"
+elif [[ -n "${1:-}" ]]; then
+  echo "usage: $0 [--project DIR]" >&2
+  exit 2
 fi
 
-mkdir -p "$target"
+mkdir -p "$base/skills"
 for dir in "$here"/skills/*/; do
   name="$(basename "$dir")"
-  rm -rf "${target:?}/$name"
-  cp -r "$dir" "$target/$name"
-  echo "installed $name -> $target/$name"
+  rm -rf "${base:?}/skills/$name"
+  cp -r "$dir" "$base/skills/$name"
+  echo "installed $name -> $base/skills/$name"
 done
-echo "Restart Claude Code (or open a new session) to load the skills."
+if [[ -d "$here/references" ]]; then
+  mkdir -p "$base/references"
+  cp -r "$here/references/." "$base/references/"
+  echo "installed references -> $base/references"
+fi
+echo "Open a new session of your agent to load the skills."
