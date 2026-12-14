@@ -1,0 +1,15 @@
+{
+  "name": "oca",
+  "description": "Plugins of the Odoo Community Association (OCA).",
+  "owner": {
+    "name": "Odoo Community Association (OCA)",
+    "url": "https://odoo-community.org"
+  },
+  "plugins": [
+    {
+      "name": "oca-skills",
+      "source": "./",
+      "description": "OCA conventions and procedures for Odoo addons: commits and PRs, coding and web guidelines, security audit, migration and PR review."
+    }
+  ]
+}

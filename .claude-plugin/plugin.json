@@ -1,0 +1,11 @@
+{
+  "name": "oca-skills",
+  "description": "OCA conventions and procedures for Odoo addons: commits and PRs, coding and web guidelines, security audit, migration and PR review.",
+  "author": {
+    "name": "Odoo Community Association (OCA)",
+    "url": "https://odoo-community.org"
+  },
+  "homepage": "https://github.com/OCA/oca-skills",
+  "repository": "https://github.com/OCA/oca-skills",
+  "keywords": ["odoo", "oca"]
+}
