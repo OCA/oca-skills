@@ -55,7 +55,7 @@ every database that wants the capability.
 - **Do not change `version` in a fix or feature PR.** The bot bumps it when
   the PR is merged (`/ocabot merge patch`, `minor` or `major`, which the
   maintainer chooses). Only a migration PR sets the version (see
-  `oca-migration`). The table above says what each part means, not that the
+  `oca-migrate-addon`). The table above says what each part means, not that the
   contributor edits it.
 - A breaking change comes with a migration script, in
   `migrations/<version>/` (`pre-migration.py`, `post-migration.py`), so that
@@ -153,7 +153,7 @@ A module uses these directories and files:
 
 # Translations and readme
 
-- OCA translates in Weblate. A pull request never modifies `.po` files:
+- OCA translates in Weblate. A PR never modifies `.po` files:
   that would conflict with what Weblate pushes. A PR that adds a new module
   may bring its own `.po` files.
 - The `README.rst` is built from the files in `readme/` (`DESCRIPTION.rst`,

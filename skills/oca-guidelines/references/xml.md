@@ -95,7 +95,7 @@
   in `security/<model>_security.xml`; ids follow [XML ids](#xml-ids).
 - The format of the access rows depends on the version: from 20.0 it is
   `ir.access`. See `versions/20.0.md`.
-- To audit a security file use the `oca-security` skill when it is loaded.
+- To audit a security file use the `oca-audit-security` skill when it is loaded.
 
 # JavaScript and CSS
 

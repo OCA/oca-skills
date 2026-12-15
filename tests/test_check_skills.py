@@ -83,18 +83,18 @@ class LinkTests(unittest.TestCase):
 
     def two_files(self, link, other="# Title\n\n# Second part\n"):
         self.add("oca-x", {"SKILL.md": skill(extra=f"See [x]({link}).\n"),
-                           "guidelines/a.md": other})
+                           "references/a.md": other})
 
     def test_valid_link_and_anchor(self):
-        self.two_files("guidelines/a.md#second-part")
+        self.two_files("references/a.md#second-part")
         self.assertEqual(self.errors(), [])
 
     def test_missing_file(self):
-        self.two_files("guidelines/nope.md")
+        self.two_files("references/nope.md")
         self.assertIn("does not exist", self.errors()[0])
 
     def test_missing_anchor(self):
-        self.two_files("guidelines/a.md#third-part")
+        self.two_files("references/a.md#third-part")
         self.assertIn("no heading #third-part", self.errors()[0])
 
     def test_anchor_in_the_same_file(self):

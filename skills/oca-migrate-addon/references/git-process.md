@@ -79,9 +79,9 @@ git add --all
 git am --continue
 ```
 
-# Open the pull request
+# Open the PR
 
-Follow the link that git prints after the push, or see how to create a pull
-request from a fork in the GitHub documentation. Name it
+Follow the link that git prints after the push, or see how to create a PR
+from a fork in the GitHub documentation. Name it
 `[$to][MIG] <module>: Migration to $to`, so that it can be found and nobody
 duplicates the work.

@@ -45,7 +45,7 @@ The description of a module, and the text of a change, explain **why**, not
 **what**: the diff already shows what. A description that only repeats what
 the code does is not enough.
 
-The description of a pull request should be clear enough for the reader to
+The description of a PR should be clear enough for the reader to
 understand its purpose and, when it applies, contain a demo, so that other
 people can run and test the code.
 

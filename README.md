@@ -9,11 +9,11 @@ none of them depends on an Odoo skill.
 | Skill | Status |
 | --- | --- |
 | `oca-git` | done |
-| `oca-security` | done; derived from `odoo-security` and rewritten; rules in `generic.md`, `16-to-19.md` and `20-and-later.md` |
+| `oca-audit-security` | done; derived from `odoo-security` and rewritten; rules in `generic.md`, `16-to-19.md` and `20-and-later.md` |
 | `oca-guidelines` | done; versions 16.0 to 20.0 in `versions/` |
 | `oca-web-guidelines` | done; JavaScript, Owl templates and CSS |
-| `oca-migration` | done; migrating a module between 16.0 and 20.0 |
-| `oca-review` | done; drafts a review for a person to verify and post |
+| `oca-migrate-addon` | done; migrating a module between 16.0 and 20.0 |
+| `oca-review-pr` | done; drafts a review for a person to verify and post |
 
 Planned for a second batch: `oca-module-docs`, `oca-new-module`, `oca-ci`.
 `oca-ci` would run pre-commit and the module tests locally as the CI does. Two
