@@ -5,6 +5,8 @@ For each skills/<name>/:
 - SKILL.md exists and starts with a YAML header with `name` (equal to the
   folder name) and `description`;
 - SKILL.md is not longer than 500 lines (move detail to a subfolder);
+- the description says nothing of requirements, and a `## Requirements`
+  section starts with the table `| Needed for | Requirement | Check and fix |`;
 - if there is a versions/ folder, its files are named like 20.0.md, and every
   versions/<N>.md that SKILL.md mentions exists;
 - every relative markdown link in the skill points to a file that exists, and
@@ -29,16 +31,41 @@ VERSION_FILE_RE = re.compile(r"^\d+\.\d+\.md$")
 VERSION_MENTION_RE = re.compile(r"versions/(\d+\.\d+\.md)")
 LINK_RE = re.compile(r"\]\(([^)\s]+)\)")
 MAX_SKILL_LINES = 500
+REQUIREMENTS_HEADER = "| Needed for | Requirement | Check and fix |"
+REQUIREMENTS_IN_DESCRIPTION_RE = re.compile(
+    r"Requirements:|(?:^|[.!?>])\s*Requires\b")
 
 
 def frontmatter(text):
-    """(name, has_description) from the YAML header, or None if missing."""
+    """(name, description) from the YAML header, or None if missing.
+
+    The description is the raw text of its key and its indented lines, or
+    None when the key is missing.
+    """
     match = re.match(r"---\n(.*?)\n---", text, re.S)
     if not match:
         return None
     name = re.search(r"^name:\s*(\S+)", match.group(1), re.M)
-    has_description = bool(re.search(r"^description:", match.group(1), re.M))
-    return (name.group(1) if name else None), has_description
+    description = re.search(r"^description:(.*(?:\n[ \t]+.*)*)",
+                            match.group(1), re.M)
+    return ((name.group(1) if name else None),
+            description.group(1) if description else None)
+
+
+def check_requirements(folder, text, description):
+    errors = []
+    if description and REQUIREMENTS_IN_DESCRIPTION_RE.search(description):
+        errors.append(f"{folder}: the description names requirements; move "
+                      "them to a ## Requirements section")
+    lines = [line for line in outside_fences(text) if line.strip()]
+    for index, line in enumerate(lines):
+        if line.strip() != "## Requirements":
+            continue
+        following = lines[index + 1] if index + 1 < len(lines) else ""
+        if following.strip() != REQUIREMENTS_HEADER:
+            errors.append(f"{folder}: ## Requirements must start with the "
+                          f"table {REQUIREMENTS_HEADER}")
+    return errors
 
 
 def outside_fences(text):
@@ -96,11 +123,12 @@ def check_skill(directory):
     header = frontmatter(text)
     if header is None:
         return [f"{folder}: SKILL.md has no frontmatter"]
-    name, has_description = header
+    name, description = header
     if name != folder:
         errors.append(f"{folder}: frontmatter name is '{name}'")
-    if not has_description:
+    if description is None:
         errors.append(f"{folder}: frontmatter has no description")
+    errors += check_requirements(folder, text, description)
     lines = len(text.splitlines())
     if lines > MAX_SKILL_LINES:
         errors.append(f"{folder}: SKILL.md has {lines} lines "

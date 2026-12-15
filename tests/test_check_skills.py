@@ -41,6 +41,28 @@ class CheckSkillsTests(unittest.TestCase):
         self.add("oca-x", {"SKILL.md": "---\nname: oca-x\n---\n\n# x\n"})
         self.assertIn("no description", self.errors()[0])
 
+    def test_requirements_not_in_description(self):
+        for description in ("A skill. Requirements: gh.",
+                            "A skill.\n  Requires gh logged in."):
+            with self.subTest(description=description):
+                self.add("oca-x", {"SKILL.md": f"---\nname: oca-x\ndescription: {description}\n---\n\n# x\n"})
+                self.assertIn("the description names requirements", self.errors()[0])
+
+    def test_requires_inside_a_sentence_is_fine(self):
+        self.add("oca-x", {"SKILL.md": "---\nname: oca-x\ndescription: >\n  Use when a change requires a migration script.\n---\n\n# x\n"})
+        self.assertEqual(self.errors(), [])
+
+    def test_requirements_section_table(self):
+        table = "| Needed for | Requirement | Check and fix |\n|---|---|---|\n| all | `gh` | `gh auth status`; `gh auth login` |\n"
+        self.add("oca-x", {"SKILL.md": skill(extra=f"\n## Requirements\n\n{table}")})
+        self.assertEqual(self.errors(), [])
+        self.add("oca-x", {"SKILL.md": skill(extra="\n## Requirements\n\nNeeds gh.\n")})
+        self.assertIn("## Requirements must start with the table", self.errors()[0])
+
+    def test_requirements_heading_in_a_code_fence_is_ignored(self):
+        self.add("oca-x", {"SKILL.md": skill(extra="\n```markdown\n## Requirements\n\nfree text\n```\n")})
+        self.assertEqual(self.errors(), [])
+
     def test_frontmatter_is_required(self):
         self.add("oca-x", {"SKILL.md": "# no header\n"})
         self.assertIn("no frontmatter", self.errors()[0])

@@ -46,6 +46,24 @@ skills/<skill>/
    `${CLAUDE_PLUGIN_ROOT}`: other agents do not expand it.
 4. Add the skill to the table in `README.md`. No manifest changes: the plugin
    finds every `skills/*/SKILL.md`.
+5. Put what the skill needs from the machine or the session (a CLI and its
+   login, an environment variable, a connector) in its `## Requirements`
+   section, never in its `description`. A skill that needs only the files it
+   works on has none.
+
+The section is a table with one row per requirement:
+
+```markdown
+| Needed for | Requirement | Check and fix |
+|---|---|---|
+| all | `git` | `git --version`; install it |
+| Reading the PR | `gh` logged in to github.com | `gh auth status`; `gh auth login` |
+```
+
+"Needed for" is `all` or the step that uses it. When a requirement is
+missing, the skill stops the part that needs it (the whole skill for `all`)
+and gives the user the fix; it never installs a tool, logs in or sets a
+variable for them.
 
 Renaming or removing a skill folder breaks it for its users: say so in the PR.
 
@@ -108,6 +126,8 @@ These headings are fixed: a skill that has the part uses the name as it is.
 
 - `# <title>`: what the skill is for, naming its object (`Migrating an OCA
   addon`), followed by a paragraph that says what it covers.
+- `## Requirements`: what the skill needs to run, right after the title
+  paragraph (see _Adding a skill_).
 - `## Procedure`: the numbered steps, near the top.
 - `## Rules`: the rules that hold over the whole procedure.
 - The table of sections, with the header `| Section | Read it when |`: one
