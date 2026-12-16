@@ -109,6 +109,16 @@ for author in authors:
   Pre-map results into a dict instead of nested loops, and use a `set` for
   membership tests.
 
+# Make a selection extensible
+
+- A selection that another addon may extend is a static list on the field:
+  `selection_add` on a selection returned by a method fails an assertion at
+  the loading of the registry.
+- `ondelete` on a `selection_add` says what happens to the records that hold
+  a new value when the addon is uninstalled; `set null` is the default.
+  `set default` needs a `default=` on the field. A `required` field needs a
+  policy other than `set null` for each new value.
+
 # Do not read an x2many that grows without bound
 
 Do not read an x2many that can reach thousands of rows over the life of the
