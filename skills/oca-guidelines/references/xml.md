@@ -74,6 +74,13 @@
   </record>
   ```
 - To hide an element, `invisible="1"` is usually enough.
+- A `domain` set on a field in a view replaces the `domain=` of the field in
+  Python for that view. Before relying on the Python domain, search the views
+  of the field in every addon path; to combine both conditions, inherit the
+  view and write the combined domain there.
+- To change what a menu of another addon opens, override its `action` (full
+  XML id, only the changed fields). Do not add a second menu and hide the
+  first: the other addons that extend the first one lose their changes.
 
 # Data, demo data and filters
 
@@ -88,6 +95,17 @@
       <field name="user_id" eval="False"/>
   </record>
   ```
+
+## CSV data files
+
+- The model comes from the file name (`res.partner.category.csv`), not from
+  its content.
+- Rows load in order: a record referenced through a `<field>/id` column is
+  above the row that references it, whatever its business `sequence`.
+- Edit a CSV with several columns through a CSV library that reads and
+  writes rows by column name, never as raw text: one missing or extra comma
+  shifts every later value into the wrong column, and the load fails much
+  later with an unrelated message ("Unknown value ... for boolean field").
 
 # Security files
 
