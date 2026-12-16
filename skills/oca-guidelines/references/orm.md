@@ -82,14 +82,18 @@ self.env["library.book"].create(vals_list)
 ```
 
 ```python
+library_book = self.env["library.book"]
+
 # bad: one count query per author
 for author in authors:
-    author.book_count = Book.search_count([("author_id", "=", author.id)])
+    author.book_count = library_book.search_count(
+        [("author_id", "=", author.id)],
+    )
 
 # good: one grouped query, then a lookup
 counts = {
     author.id: count
-    for author, count in Book._read_group(
+    for author, count in library_book._read_group(
         [("author_id", "in", authors.ids)], ["author_id"], ["__count"],
     )
 }
@@ -119,8 +123,8 @@ database. Ask the comodel instead: `search_count` to count, `search` with a
 if len(book.loan_ids) > 25:
     ...
 # good
-Loan = self.env["library.loan"]
-if Loan.search_count([("book_id", "=", book.id)], limit=26) > 25:
+library_loan = self.env["library.loan"]
+if library_loan.search_count([("book_id", "=", book.id)], limit=26) > 25:
     ...
 ```
 
