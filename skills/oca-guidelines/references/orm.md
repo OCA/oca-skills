@@ -82,14 +82,18 @@ self.env["library.book"].create(vals_list)
 ```
 
 ```python
+library_book = self.env["library.book"]
+
 # bad: one count query per author
 for author in authors:
-    author.book_count = Book.search_count([("author_id", "=", author.id)])
+    author.book_count = library_book.search_count(
+        [("author_id", "=", author.id)],
+    )
 
 # good: one grouped query, then a lookup
 counts = {
     author.id: count
-    for author, count in Book._read_group(
+    for author, count in library_book._read_group(
         [("author_id", "in", authors.ids)], ["author_id"], ["__count"],
     )
 }
@@ -105,6 +109,16 @@ for author in authors:
   Pre-map results into a dict instead of nested loops, and use a `set` for
   membership tests.
 
+# Make a selection extensible
+
+- A selection that another addon may extend is a static list on the field:
+  `selection_add` on a selection returned by a method fails an assertion at
+  the loading of the registry.
+- `ondelete` on a `selection_add` says what happens to the records that hold
+  a new value when the addon is uninstalled; `set null` is the default.
+  `set default` needs a `default=` on the field. A `required` field needs a
+  policy other than `set null` for each new value.
+
 # Do not read an x2many that grows without bound
 
 Do not read an x2many that can reach thousands of rows over the life of the
@@ -119,8 +133,8 @@ database. Ask the comodel instead: `search_count` to count, `search` with a
 if len(book.loan_ids) > 25:
     ...
 # good
-Loan = self.env["library.loan"]
-if Loan.search_count([("book_id", "=", book.id)], limit=26) > 25:
+library_loan = self.env["library.loan"]
+if library_loan.search_count([("book_id", "=", book.id)], limit=26) > 25:
     ...
 ```
 

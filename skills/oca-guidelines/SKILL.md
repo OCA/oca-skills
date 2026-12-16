@@ -51,16 +51,19 @@ not included.
 | [End the order on a unique field](references/orm.md#end-the-order-on-a-unique-field) | setting `_order` |
 | [Set a state, never flip it](references/orm.md#set-a-state-never-flip-it) | a method or button that changes a state |
 | [Batch the ORM calls](references/orm.md#batch-the-orm-calls) | `create`, `search` or aggregates inside a loop |
+| [Make a selection extensible](references/orm.md#make-a-selection-extensible) | declaring a `Selection` field, or extending one with `selection_add` |
 | [Do not read an x2many that grows without bound](references/orm.md#do-not-read-an-x2many-that-grows-without-bound) | counting or sampling messages, logs, lines that can reach thousands |
 | [Record format](references/xml.md#record-format) | writing any XML record |
 | [XML ids](references/xml.md#xml-ids) | naming a view, action, menu, group, rule or data record |
 | [Inheriting views](references/xml.md#inheriting-views) | extending or replacing an existing view |
 | [Data, demo data and filters](references/xml.md#data-demo-data-and-filters) | `data/`, `demo/`, `ir.filters` |
+| [CSV data files](references/xml.md#csv-data-files) | adding or editing a `.csv` file in `data/` or `security/` |
 | [Security files](references/xml.md#security-files) | touching `security/` |
 | [JavaScript and CSS](references/xml.md#javascript-and-css) | touching `static/` |
 | [What to test](references/tests.md#what-to-test) | fixing a bug, adding a module, touching `tests/` |
 | [Tests that silently do not run](references/tests.md#tests-that-silently-do-not-run) | adding a test file or class |
 | [Avoid flaky tests](references/tests.md#avoid-flaky-tests) | dates, external services, `subTest`, demo data in a test |
+| [Multi-company fixtures](references/tests.md#multi-company-fixtures) | testing code that reads records owned by a company |
 | [Test with the lowest permissions](references/tests.md#test-with-the-lowest-permissions) | a test of access, users or groups |
 | [Example modules](references/tests.md#example-modules) | adding a module that only showcases a feature |
 

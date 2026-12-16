@@ -59,6 +59,28 @@ code, because of races, external services or non-deterministic behavior.
 - **Demo data.** Another module can change it, so a test that relies on it
   gets false results. Create the data inside the test.
 
+- **The language of the database.** The CI runs on an `en_US` database;
+  integrators run the same tests on databases that load other languages,
+  where `en_US` may be inactive and formatting falls back to the language
+  of the company. Never hard-code a formatted amount or date: build the
+  expected value with the formatter the code uses (`format_amount`,
+  `format_date`), or assert on record values and on the exception type. A
+  test that needs a language activates it first
+  (`self.env["res.lang"]._activate_lang(code)`): `with_context(lang=code)`
+  ignores an inactive language.
+- **The addons installed.** Read the install state (`ir.module.module`) and
+  assert the behavior that matches it, never a fixed set of installed
+  addons. A test that needs an optional extension goes in the test suite of
+  that extension: a base addon never names the XML ids of the addons that
+  extend it.
+
+# Multi-company fixtures
+
+Code that reaches records owned by a company (bank accounts, journals,
+accounts) through a partner or another shared record gets a fixture with one
+of them in another company. Without it, a missing company filter passes every
+test and picks the wrong record in a multi-company database.
+
 # Test with the lowest permissions
 
 Tests run without permission restrictions by default, which gives false
