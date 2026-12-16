@@ -45,6 +45,11 @@ the recommended part of `oca-web-guidelines`) is always a **suggestion**,
 never **blocking**. Only a rule of the OCA guide, a security defect or a
 failure scenario blocks.
 
+Do not report what the pre-commit configuration of the repository already
+enforces (formatters, `pylint-odoo`, `prettier`...): the CI fails on it, and a
+finding per occurrence buries the real ones. If pre-commit fails, that is one
+finding.
+
 A finding that rests on code outside the diff names the revision it was read
 at. Flag; fix only what is unambiguous.
 

@@ -78,6 +78,12 @@ addons path you have, and confirm they still hold.
 - **Overrides.** Search `git grep "def <name>("` and read them: do they still
   call `super()` with valid arguments, and does the new behavior hold with
   what they add?
+- **Same name, other behavior.** In a migration or a port, read each
+  overridden method in the source of the target version before keeping the
+  override: the name stays and the behavior moves. In 18.0
+  `account.move.button_cancel` resets a posted move to draft before
+  cancelling it, which an override written for an older version does not
+  expect.
 - **Renamed or removed names.** Search them in Python, XML and JavaScript. A
   stale reference in a view, a domain, an xpath, a `patch()` or an import
   fails only at runtime, or only when the module that holds it is installed.
