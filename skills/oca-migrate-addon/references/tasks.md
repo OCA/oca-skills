@@ -4,9 +4,10 @@
 - Remove the migration scripts of the previous version: the `migrations`
   folder of the module, if it exists.
 - Remove the references in `CREDITS.rst` to past migrations financed by other companies.
-- Squash the administrative commits (those of bots) into the commit before
-  them, to reduce the noise. It is optional, and for someone comfortable with
-  squashing in git.
+- Squash the administrative commits (those of bots) into the commit that
+  produced them, to reduce the noise. It is optional, and for someone
+  comfortable with squashing in git: see
+  [Squash the administrative commits](git-process.md#squash-the-administrative-commits).
 - Apply the framework changes of the target version: the rules of the
   `oca-guidelines` skill for that version, and then the file of the version
   of this skill.
