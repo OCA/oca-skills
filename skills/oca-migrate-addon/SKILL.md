@@ -43,6 +43,7 @@ skill, in its `versions/<N>.md` file for each version.
 | --- | --- |
 | [Before migrating](references/git-process.md#before-migrating) | starting a migration |
 | [The git process](references/git-process.md#the-git-process) | taking the module from the previous branch, committing, pushing |
+| [Squash the administrative commits](references/git-process.md#squash-the-administrative-commits) | the history has bot or translation commits to fold |
 | [If the module is renamed](references/git-process.md#if-the-module-is-renamed) | the module changes its name in the migration |
 | [A patch that does not apply](references/git-process.md#a-patch-that-does-not-apply) | `git am` stops with `patch does not apply` |
 | [Open the PR](references/git-process.md#open-the-pr) | the branch is pushed |
